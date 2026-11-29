@@ -1,0 +1,256 @@
+<div id="psn-account-id-tool" data-endpoint="/api/lookup">
+  <style>
+    /* The widget and the existing GHL article share one visual system. */
+    body:has(#psn-account-id-tool) { margin:0; background:#f5f7fc; }
+    #section-rPgSA2tLy1 { width:100% !important; max-width:none !important; background:radial-gradient(ellipse at 50% 0%,#e8efff 0%,#f5f7fc 55%) !important; padding:0 20px 64px !important; }
+    #row-nJMOzOT29H { max-width:1040px !important; width:100% !important; padding:0 !important; margin:0 auto !important; }
+    #col-HeYOtodpxn { padding:0 !important; background:transparent !important; }
+    #custom-code-KrErkTl8XI { margin:0 !important; padding:0 !important; }
+    #psn-account-id-tool, #psn-account-id-tool * { box-sizing:border-box; }
+    #psn-account-id-tool { --psn-success:#79dfaf; --psn-error:#ffacb6; color:#122449; background:transparent; width:100%; padding:52px 0 40px; font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif; -webkit-font-smoothing:antialiased; }
+    #psn-account-id-tool .psn-tool__shell { max-width:760px; margin:auto; }
+    #psn-account-id-tool .psn-tool__brand { display:flex; justify-content:center; align-items:center; gap:9px; margin-bottom:26px; color:#435d87; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    #psn-account-id-tool .psn-tool__mark { width:28px; height:28px; display:grid; place-items:center; color:#2960d6; border:1px solid #cedcf7; border-radius:8px; background:#edf3ff; }
+    #psn-account-id-tool .psn-tool__intro { text-align:center; margin:0 auto 32px; }
+    #psn-account-id-tool .psn-tool__title { margin:0; color:#2458c8; font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif; font-size:clamp(34px,5.6vw,56px); font-weight:700; letter-spacing:-.045em; line-height:1.12; text-wrap:balance; }
+    #psn-account-id-tool .psn-tool__title span { color:#258da9; }
+    #psn-account-id-tool .psn-tool__subtitle { max-width:580px; margin:18px auto 0; color:#52627c; font-size:17px; line-height:1.7; }
+    #psn-account-id-tool .psn-tool__card { border:1px solid #273b5c; border-radius:20px; background:#111e35; box-shadow:0 18px 45px -18px #17356066; overflow:hidden; color:#f6f8ff; }
+    #psn-account-id-tool .psn-tool__body { padding:30px 32px 22px; }
+    #psn-account-id-tool .psn-tool__label { display:block; margin:0 0 12px; color:#f2f6ff; font-size:15px; font-weight:650; }
+    #psn-account-id-tool .psn-tool__form-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; }
+    #psn-account-id-tool .psn-tool__input { width:100%; height:54px; padding:0 16px; border:1px solid #485b77; border-radius:9px; outline:none; color:#fff; background:#1b2b46; font:inherit; font-size:16px; transition:border-color .15s,box-shadow .15s; }
+    #psn-account-id-tool .psn-tool__input::placeholder { color:#a6b5cf; }
+    #psn-account-id-tool .psn-tool__input:focus { border-color:#81abff; box-shadow:0 0 0 3px #6196ff33; }
+    #psn-account-id-tool .psn-tool__submit { min-width:154px; height:54px; padding:0 24px; border:1px solid #6593ff; border-radius:9px; color:white; background:linear-gradient(110deg,#3878ed,#2859d6); cursor:pointer; font:inherit; font-size:15px; font-weight:700; transition:background .15s,transform .15s; }
+    #psn-account-id-tool .psn-tool__submit:hover:not(:disabled) { background:#3c79ee; transform:translateY(-1px); }
+    #psn-account-id-tool button:focus-visible { outline:3px solid #8fb7ff; outline-offset:4px; }
+    #psn-account-id-tool .psn-tool__submit:disabled { opacity:.65; cursor:wait; }
+    #psn-account-id-tool .psn-tool__status { min-height:21px; margin-top:14px; color:#a8b9d2; font-size:13px; line-height:1.6; }
+    #psn-account-id-tool .psn-tool__status[data-kind="error"] { color:var(--psn-error); }
+    #psn-account-id-tool .psn-tool__status[data-kind="success"] { color:var(--psn-success); }
+    #psn-account-id-tool .psn-tool__results[hidden] { display:none; }
+    #psn-account-id-tool .psn-tool__results { display:grid; gap:12px; margin-top:24px; }
+    #psn-account-id-tool .psn-tool__found { display:flex; align-items:center; gap:9px; font-size:14px; font-weight:650; margin-bottom:4px; }
+    #psn-account-id-tool .psn-tool__check { display:grid; place-items:center; width:23px; height:23px; border-radius:50%; color:#102e25; background:var(--psn-success); }
+    #psn-account-id-tool .psn-tool__result { padding:18px; background:#182943; border:1px solid #344863; border-radius:12px; }
+    #psn-account-id-tool .psn-tool__result-label { margin:0 0 5px; color:#f2f6ff; font-size:14px; font-weight:650; }
+    #psn-account-id-tool .psn-tool__result-help { margin:0 0 14px; color:#adbed5; font-size:12px; line-height:1.6; }
+    #psn-account-id-tool .psn-tool__value-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; }
+    #psn-account-id-tool .psn-tool__value { overflow:auto; padding:12px; color:#b9d4ff; background:#101d31; border-radius:7px; font-family:'SFMono-Regular',Consolas,monospace; font-size:15px; white-space:nowrap; line-height:1.4; }
+    #psn-account-id-tool .psn-tool__copy { height:44px; padding:0 15px; border:1px solid #536e94; border-radius:7px; color:#edf4ff; background:#253c5c; cursor:pointer; font:inherit; font-size:12px; font-weight:650; }
+    #psn-account-id-tool .psn-tool__copy:hover { background:#344f76; }
+    #psn-account-id-tool .psn-tool__privacy { padding:18px 32px; border-top:1px solid #2e405d; color:#a8b9d2; background:#0e1a2d; font-size:12px; line-height:1.7; text-align:left; }
+    #psn-account-id-tool .psn-tool__privacy strong { color:#d6e5fb; }
+    #psn-account-id-tool .psn-tool__legal { margin:20px auto 0; max-width:650px; color:#64738b; font-size:12px; line-height:1.7; text-align:center; }
+    #psn-guide { max-width:760px !important; margin:12px auto 0 !important; padding:38px 0 0 !important; border-top:1px solid #d8e1ef !important; }
+    #psn-guide .text-output { padding:0 !important; text-align:left !important; color:#52627c !important; font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif !important; }
+    #psn-guide h2 { margin:32px 0 12px !important; color:#162c50 !important; font-family:inherit !important; font-size:24px !important; font-weight:700 !important; line-height:1.35 !important; letter-spacing:-.025em; text-align:left !important; }
+    #psn-guide h2:first-child { margin-top:0 !important; }
+    #psn-guide p { margin:0 0 18px !important; color:#52627c !important; font-family:inherit !important; font-size:16px !important; font-weight:400 !important; line-height:1.85 !important; text-align:left !important; }
+    #psn-guide a { color:#2458c8 !important; text-decoration:underline; text-underline-offset:3px; }
+    #psn-guide strong { font-weight:700; color:inherit; }
+    @media(max-width:560px) {
+      #section-rPgSA2tLy1 { padding:0 18px 40px !important; }
+      #psn-account-id-tool { padding:32px 0 30px; }
+      #psn-account-id-tool .psn-tool__brand { margin-bottom:22px; font-size:11px; }
+      #psn-account-id-tool .psn-tool__intro { margin-bottom:25px; }
+      #psn-account-id-tool .psn-tool__subtitle { font-size:15px; line-height:1.7; margin-top:15px; }
+      #psn-account-id-tool .psn-tool__card { border-radius:15px; }
+      #psn-account-id-tool .psn-tool__body { padding:22px 20px 18px; }
+      #psn-account-id-tool .psn-tool__form-row, #psn-account-id-tool .psn-tool__value-row { grid-template-columns:1fr; }
+      #psn-account-id-tool .psn-tool__submit, #psn-account-id-tool .psn-tool__copy { width:100%; }
+      #psn-account-id-tool .psn-tool__privacy { padding:16px 20px; }
+      #psn-account-id-tool .psn-tool__result { padding:14px; }
+      #psn-account-id-tool .psn-tool__value { font-size:14px; }
+      #psn-guide { padding-top:28px !important; }
+      #psn-guide h2 { font-size:22px !important; }
+    }
+    @media(prefers-reduced-motion:reduce) { #psn-account-id-tool * { transition:none !important; animation:none !important; } }
+  </style>
+
+  <div class="psn-tool__shell">
+    <div class="psn-tool__brand" aria-hidden="true">
+      
+      PSN Account ID · Self-hosted lookup
+    </div>
+
+      <div class="psn-tool__intro">
+        <h1 class="psn-tool__title" id="psn-tool-title">Find your <span>PSN Account ID</span></h1>
+        <p class="psn-tool__subtitle">Enter your public PlayStation Online ID to get the permanent numeric ID used by PXPlay, Chiaki, and other Remote Play clients.</p>
+      </div>
+
+    <section class="psn-tool__card" aria-label="PSN username lookup">
+
+
+      <div class="psn-tool__body">
+        <form class="psn-tool__form" novalidate="">
+          <label class="psn-tool__label" for="psn-tool-username">PSN Online ID</label>
+          <div class="psn-tool__form-row">
+            <input class="psn-tool__input" id="psn-tool-username" name="username" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="3" maxlength="16" placeholder="Your PlayStation username" aria-describedby="psn-tool-status" required="">
+            <button class="psn-tool__submit" type="submit">Find account</button>
+          </div>
+          <div class="psn-tool__status" id="psn-tool-status" role="status" aria-live="polite">No PlayStation password or sign-in required.</div>
+        </form>
+
+        <div class="psn-tool__results" hidden="">
+          <div class="psn-tool__found">
+            <span class="psn-tool__check" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="m3 8.4 3 3L13 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+            Found <span class="psn-tool__resolved-name"></span>
+          </div>
+
+          <article class="psn-tool__result">
+            <p class="psn-tool__result-label">Numeric Account ID</p>
+            <p class="psn-tool__result-help">Use this value when PXPlay or another client asks for your PSN Account ID.</p>
+            <div class="psn-tool__value-row">
+              <code class="psn-tool__value" data-value="accountId"></code>
+              <button class="psn-tool__copy" type="button" data-copy="accountId">Copy ID</button>
+            </div>
+          </article>
+
+          <article class="psn-tool__result">
+            <p class="psn-tool__result-label">Encoded ID for Chiaki</p>
+            <p class="psn-tool__result-help">Little-endian, Base64-encoded account value expected by Chiaki-compatible clients.</p>
+            <div class="psn-tool__value-row">
+              <code class="psn-tool__value" data-value="base64AccountId"></code>
+              <button class="psn-tool__copy" type="button" data-copy="base64AccountId">Copy encoded ID</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="psn-tool__privacy"><strong>Privacy:</strong> Your Online ID is sent only to this lookup service and Sony's public account search. It is cached temporarily to reduce repeated requests. The form never asks for your PlayStation password. The server operator supplies their own Sony authentication.</div>
+    </section>
+
+    <p class="psn-tool__legal">Unofficial community tool. Not affiliated with or endorsed by Sony Interactive Entertainment.</p>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var root = document.getElementById("psn-account-id-tool");
+      if (!root || root.getAttribute("data-ready") === "true") return;
+      root.setAttribute("data-ready", "true");
+
+      var endpoint = root.getAttribute("data-endpoint");
+      var form = root.querySelector(".psn-tool__form");
+      var input = root.querySelector(".psn-tool__input");
+      var submit = root.querySelector(".psn-tool__submit");
+      var status = root.querySelector(".psn-tool__status");
+      var results = root.querySelector(".psn-tool__results");
+      var resolvedName = root.querySelector(".psn-tool__resolved-name");
+      var defaultStatus = "No PlayStation password or sign-in required.";
+
+      function setStatus(message, kind) {
+        status.textContent = message;
+        if (kind) status.setAttribute("data-kind", kind);
+        else status.removeAttribute("data-kind");
+      }
+
+      function setLoading(loading) {
+        submit.disabled = loading;
+        submit.textContent = loading ? "Searching…" : "Find account";
+        input.setAttribute("aria-busy", loading ? "true" : "false");
+      }
+
+      function showResult(data) {
+        resolvedName.textContent = data.onlineId;
+        root.querySelector('[data-value="accountId"]').textContent = data.accountId;
+        root.querySelector('[data-value="base64AccountId"]').textContent = data.base64AccountId;
+        results.hidden = false;
+      }
+
+      function hideResult() {
+        results.hidden = true;
+      }
+
+      function validate(username) {
+        if (!username) return "Enter your PSN Online ID.";
+        if (!/^[A-Za-z0-9_-]{3,16}$/.test(username)) {
+          return "Use 3–16 letters, numbers, hyphens, or underscores.";
+        }
+        return "";
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var username = input.value.trim();
+        var validationError = validate(username);
+
+        hideResult();
+        if (validationError) {
+          setStatus(validationError, "error");
+          input.focus();
+          return;
+        }
+
+        setLoading(true);
+        setStatus("Searching PlayStation for an exact match…");
+
+        fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: username })
+        })
+          .then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+              if (!response.ok) throw new Error(data.error || "Lookup failed. Please try again.");
+              return data;
+            });
+          })
+          .then(function (data) {
+            showResult(data);
+            setStatus("Account found. You can copy either format below.", "success");
+          })
+          .catch(function (error) {
+            setStatus(error.message || "Lookup failed. Please try again.", "error");
+          })
+          .finally(function () {
+            setLoading(false);
+          });
+      });
+
+      root.querySelectorAll("[data-copy]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var field = button.getAttribute("data-copy");
+          var value = root.querySelector('[data-value="' + field + '"]').textContent;
+          var original = button.textContent;
+
+          function copied() {
+            button.textContent = "Copied";
+            setTimeout(function () { button.textContent = original; }, 1500);
+          }
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(value).then(copied).catch(function () {
+              setStatus("Copy was blocked. Select the ID and copy it manually.", "error");
+            });
+            return;
+          }
+
+          var temporary = document.createElement("textarea");
+          temporary.value = value;
+          temporary.setAttribute("readonly", "");
+          temporary.style.position = "fixed";
+          temporary.style.opacity = "0";
+          document.body.appendChild(temporary);
+          temporary.select();
+          try {
+            document.execCommand("copy");
+            copied();
+          } catch (_error) {
+            setStatus("Copy was blocked. Select the ID and copy it manually.", "error");
+          }
+          document.body.removeChild(temporary);
+        });
+      });
+
+      input.addEventListener("input", function () {
+        if (status.getAttribute("data-kind") === "error") setStatus(defaultStatus);
+      });
+    })();
+  </script>
+</div>
