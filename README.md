@@ -8,6 +8,11 @@ The lookup returns the exact matching Online ID, decimal account ID, and the eig
 
 **For developers:** use the converter without an account, or run the full lookup with your own operator-owned Sony authentication. No service credentials are included. This is an unofficial project, not affiliated with Sony, Chiaki, PXPlay, or Veyra.
 
+## Easier installation
+
+- **Offline CLI/library:** [pack and install the standalone converter](packages/converter/README.md). No dependencies or Sony sign-in. The npm registry release is pending.
+- **Self-hosted lookup:** [Docker Compose setup](docs/self-hosting.md#docker-compose) includes encrypted persistent storage and process restart configuration.
+
 ## Convert an existing numeric ID
 
 Requires Node.js 22 or later. No installation, network connection, or Sony sign-in is needed for this command:

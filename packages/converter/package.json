@@ -1,0 +1,45 @@
+{
+  "name": "psnaccountid-converter",
+  "version": "0.1.0",
+  "description": "Offline, dependency-free PSN uint64 account ID to little-endian Base64 conversion.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "bin": {
+    "psnaccountid-convert": "./cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BusyBee3333/psnaccountid.git",
+    "directory": "packages/converter"
+  },
+  "homepage": "https://github.com/BusyBee3333/psnaccountid/tree/main/packages/converter",
+  "bugs": {
+    "url": "https://github.com/BusyBee3333/psnaccountid/issues"
+  },
+  "keywords": [
+    "playstation",
+    "psn",
+    "account-id",
+    "base64",
+    "remote-play"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
