@@ -8,6 +8,12 @@ The lookup returns the exact matching Online ID, decimal account ID, and the eig
 
 **For developers:** use the converter without an account, or run the full lookup with your own operator-owned Sony authentication. No service credentials are included. This is an unofficial project, not affiliated with Sony, Chiaki, PXPlay, or Veyra.
 
+## See the lookup
+
+![Synthetic demonstration showing a username, numeric account ID and Base64 result](docs/images/lookup-demo.jpg)
+
+The screenshot uses `ExamplePlayer` and account ID `1` as synthetic examples. No Sony connection or real account is involved. Reproduce it locally with `node scripts/demo.mjs`, open http://127.0.0.1:8801, and enter `ExamplePlayer`. This demo is separate from the real lookup server and is excluded from the Docker image and converter package.
+
 ## Easier installation
 
 - **Offline CLI/library:** [pack and install the standalone converter](packages/converter/README.md). No dependencies or Sony sign-in. The npm registry release is pending.
