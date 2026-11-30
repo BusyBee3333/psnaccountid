@@ -59,8 +59,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const app = createApp();
   app.requestTimeout = 15000;
   app.headersTimeout = 10000;
-  app.listen(Number(process.env.PORT || 8795), "127.0.0.1", () => {
-    console.log("PSN lookup listening on loopback");
+  app.listen(Number(process.env.PORT || 8795), process.env.HOST || "127.0.0.1", () => {
+    console.log("PSN lookup listening");
     runCanary();
     setInterval(runCanary, 6 * 60 * 60 * 1000).unref();
   });

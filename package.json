@@ -11,7 +11,8 @@
     "test": "node --test",
     "check": "node --check api/lookup.js && node --check api/health.js && node --check api/cron-health.js && node --check lib/psn.js && node --check lib/token-store.js && node --check server.js",
     "start": "node --env-file=.env server.js",
-    "convert": "node bin/convert.js"
+    "convert": "node bin/convert.js",
+    "test:package": "node scripts/verify-package.mjs"
   },
   "dependencies": {
     "psn-api": "^2.18.1"

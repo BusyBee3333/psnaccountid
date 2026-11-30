@@ -28,3 +28,32 @@ Keep `.env`, encryption keys and token files private. Do not serve the project d
 `GET /api/health` returns 200 only when persistence is configured and a recent in-process canary passed; 503 means degraded or not yet initialized. It does not expose tokens. A successful ordinary lookup may still be cached, so it does not on its own prove fresh Sony authentication.
 
 Try your own Online ID in the browser, check the displayed numeric and encoded IDs, and check the health response after startup. Use the [API reference](api.md) for status codes. Monitor from outside your host as well as locally.
+
+## Docker Compose
+
+Requires Docker Engine/Desktop and the Compose plugin. From this checkout:
+
+```sh
+cp .env.example .env
+chmod 600 .env
+# Edit .env locally with your own operator credentials and random secrets.
+docker compose up --build -d
+docker compose ps
+```
+
+Open http://127.0.0.1:8796. Compose binds the host port only to loopback; it does not expose a public service. Port 8796 avoids the usual native port 8795. Stop any development preview already using 8796 first.
+
+The container listens on 0.0.0.0 internally so Docker can forward requests. Native `node server.js` retains its loopback default; `HOST` is an explicit override. Compose fixes the internal port, token path and allowed origins rather than inheriting production paths. For a remote HTTPS deployment, deliberately configure the actual allowed origin and trusted proxy boundary; do not expose the host port to the internet as a shortcut.
+
+The image runs as uid 1000 with a read-only root filesystem, dropped Linux capabilities and a writable named volume at `/data`. Fresh volumes get an owner-only directory. A nonempty existing volume must already be writable by uid 1000. Never bake `.env` or tokens into the image; the build context uses an explicit file allowlist.
+
+`restart: unless-stopped` restarts an exited process when Docker is running. An unhealthy health check alone does **not** restart it. `/api/health` remains 503 until credentials, encrypted storage and a successful canary are configured; serving the form does not prove Sony authentication works. Docker Desktop must itself start after login for a Mac-hosted container to return after reboot.
+
+```sh
+docker compose logs --tail=30 lookup
+docker compose down
+```
+
+`down` keeps token state. Do not use `down -v` unless intentionally deleting the volume. Keep the encryption key stable and back up the volume and key separately. Do not run multiple replicas against the same token file. This example has no deployment connection to PSNAccountID.com.
+
+CI builds the image and checks non-root execution, loopback host access, unconfigured health, private-file denial, encryption and persistence across container replacement using synthetic tokens. It does not test real Sony credentials or console pairing.

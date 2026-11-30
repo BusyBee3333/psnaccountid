@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!server.js
+!api/
+!api/**
+!lib/
+!lib/**
+!packages/
+!packages/converter/
+!packages/converter/index.js
+!public/
+!public/index.html
